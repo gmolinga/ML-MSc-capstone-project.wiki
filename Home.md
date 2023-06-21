@@ -1,0 +1,116 @@
+Welcome to the ML-MSc-capstone-project wiki!
+
+* Helena García Mieres
+* Guillem Molina Galera
+* Adrián García Hermoso
+
+
+# Capstone project: 
+# HACIA UN ALGORITMO DE SELECCIÓN AUTOMÁTICA DE CARACTERÍSTICAS PARA MODELOS DE ML: INVESTIGACIÓN DE ESTRATEGIAS DE AGRUPACIÓN DE VARIABLES Y REDUCCIÓN DE LA DIMENSIONALIDAD
+
+
+## 1) Contexto: qué nos motivó a realizar este tipo de trabajo**
+En machine learning, la selección de características (_features_) o variables predictoras de un determinado _outcome_ o variable a predecir, suele hacerse mediante procedimientos manuales, es decir, es el científico de datos el que manualmente hace diversas exploraciones y análisis de datos, para ir incluyendo una a una las variables predictoras en el modelo. Este proceso puede consumir mucho tiempo y recursos, además de depender altamente de tener conocimiento experto en el campo del modelo que se está creando.
+
+Sin embargo, muchas veces podemos trabajar en temáticas alejadas de nuestro conocimiento y no disponer de una fuente de conocimiento experto que confirme que la inclusión de determinadas características tenga sentido o no.
+
+En este contexto, es donde planteamos investigar para generar un algoritmo para automatizar el proceso de selección de características mediante técnicas estadísticas y simulando lo más posible el conocimiento experto.
+
+## 2) Base de datos inicial con la que entrenar el algoritmo: datos de 2021 de la Behavioral Risk Factor Surveillance System (BRFS)
+
+La BFRS es el principal sistema nacional de encuestas telefónicas relacionadas con la salud que recopila datos estatales sobre los residentes en EE.UU. en relación con sus comportamientos de riesgo para la salud, las enfermedades crónicas y el uso de servicios médicos de atención primario. Establecido en 1984 con 15 estados, el BRFSS recoge ahora datos en los 50 estados. El BRFSS realiza más de 400.000 entrevistas a adultos cada año, lo que lo convierte en el mayor sistema de encuestas sanitarias realizadas de forma continua en el mundo.
+
+Para entrenar nuestro clasificador, elegimos como variable a predecir la presencia de un diagnóstico de diabetes: target = "DIABETE4" en la base de datos
+
+El resto de variables, en torno a 80, se utilizaron como características potenciales para el modelo. Siendo todas variables relacionadas con aspectos sociodemográficos, percepción subjetiva de salud, diagnósticos de otras enfermedades, usos de servicios médicos, o hábitos de vida.
+
+En este output se ve un resumen de las mismas:
+Index(['X.STATE', 'SEXVAR', 'GENHLTH', 'PHYSHLTH', 'MENTHLTH', 'POORHLTH',
+       'HLTHPLN1', 'PERSDOC2', 'MEDCOST', 'CHECKUP1', 'EXERANY2', 'SLEPTIM1',
+       'CVDSTRK3', 'ASTHMA3', 'ASTHNOW', 'CHCSCNCR', 'CHCOCNCR', 'CHCCOPD2',
+       'HAVARTH4', 'ADDEPEV3', 'CHCKDNY2', 'DIABETE4', 'DIABAGE3', 'LASTDEN4',
+       'RMVTETH4', 'EDUCA', 'CHILDREN', 'WEIGHT2', 'HEIGHT3', 'DEAF', 'BLIND',
+       'DECIDE', 'DIFFWALK', 'DIFFDRES', 'DIFFALON', 'SMOKE100', 'SMOKDAY2',
+       'USENOW3', 'ALCDAY5', 'DRNK3GE5', 'MAXDRNKS', 'FLUSHOT7', 'FALL12MN',
+       'SEATBELT', 'HIVRISK5', 'CIMEMLOS', 'ECIGNOW', 'LCSFIRST', 'LCSLAST',
+       'LCSNUMCG', 'X.AGEG5YR', 'X.AGE80', 'X.INCOMG', 'MARITAL.1',
+       'MARITAL.2', 'MARITAL.3', 'MARITAL.4', 'MARITAL.5', 'MARITAL.6',
+       'RENTHOM1.1', 'RENTHOM1.2', 'RENTHOM1.3', 'EMPLOY1.1', 'EMPLOY1.2',
+       'EMPLOY1.3', 'EMPLOY1.4', 'EMPLOY1.5', 'EMPLOY1.6', 'EMPLOY1.7',
+       'EMPLOY1.8', 'X.IMPRACE.1', 'X.IMPRACE.2', 'X.IMPRACE.3', 'X.IMPRACE.4',
+       'X.IMPRACE.5', 'X.IMPRACE.6', 'VO_CORAZON'],
+      dtype='object')
+
+
+El reto era pues, elaborar un algoritmo o procedimiento para automatizar reducir el dataset de 80 características a un set reducido de las variables mejor predictoras del modelo.
+
+## 3) ¿Existen ya librerías que ayuden a automatizar la selección de características? La librería featurewiz
+
+Nuestro primer paso fue explorar si ya existían opciones para esta tarea. Y dimos con la librería featurewiz: https://github.com/AutoViML/featurewiz 
+
+Esta librería hace selección de características en dos pasos: con el algoritmo SULOV para eliminar variables redundante, y un modelo XGBoost recursivo para seleccionar las más importantes.
+
+Utiliza un código corto, que implementamos como sigue:
+
+`target = 'DIABETE4'
+import featurewiz as fwiz
+outputs = fwiz.featurewiz(dataname=df, target=target, corr_limit=0.85, verbose=2, sep=',', 
+		header=0, 
+		dask_xgboost_flag=False, nrows=None, skip_sulov=False, skip_xgboost=False)`
+
+Dicho código se ejecutó en 1m38s y dio el siguiente output:
+
+_*Selected 37 important features. Too many to print...
+Total Time taken for featurewiz selection = 92 seconds
+Output contains a list of 37 important features and a train dataframe*_
+
+Este algoritmo redujo el dataset de 74 características a 37 en menos de dos minutos, y todas ellas con bastante sentido (e.g., el índice de masa corporal es un conocido predictor de la diabetes).
+
+Aunque hace un buen trabajo inicial; sin embargo, 37 características siguen siendo demasiadas para un modelo final, ni tampoco las agrupa como si fuese un experto. 
+Nuestro reto era hacer un algoritmo para automatizar la selección completa, y que además inicialmente las agrupase.
+
+
+## 4) Investigación inicial de técnicas
+
+Investigamos sobre los siguientes procedimientos y con las siguientes fuentes:
+* Técnicas de selección de características: https://www.kaggle.com/code/prashant111/comprehensive-guide-on-feature-selection/notebook 
+* Técnicas de reducción de la dimensionalidad y agrupación de características: https://www.kaggle.com/learn/feature-engineering
+* Técnicas de explicabilidad: https://www.kaggle.com/learn/machine-learning-explainability
+
+## 5) Técnicas discutidas y descartadas
+
+* Agrupación de características: Principal Component Analysis**
+Lo valoramos como una opción para reducir el set de características, pero fue descartada porque los factores creados con un PCA son difíciles de interpretar. Queríamos una técnica que facilitase la interpretabilidad de nuestro output final de características, por lo que optamos por usar _clustering_ como técnica para agruparlas.
+
+* Técnicas de explicabilidad
+Nos parecieron una opción muy interesante, especialmente los valores shapley, para automatizar la parte de extraer las mejores variables predictoras. Fueron finalmente descartadas por su elevado coste computacional y porque necesitan de un modelo ya entrenado para computarse. Estas técnicas son más útiles en las fases finales para refinar la selección ya hecha de características y mejorar un poco las métricas del modelo final.
+
+Queríamos técnicas computacionalmente eficientes y previas a entrenar un modelo. 
+
+# 6) Procedimiento de creación del algoritmo
+
+Pasos para seleccionar características:
+
+1. Preprocessado: feature engineering y estandarización del dataset
+2. Agrupación de características: cluster de variables
+3. Selección del número óptimo de clusters
+4. Selección de los "mejores representantes" de cada clúster: algoritmo basado en Información Mutua
+5. Función para automatizar la generación de combinaciones de características
+6. Selección de la mejor combinación de características mediante Random Forest
+
+### 1. Preprocesado: feature engineering y estandarización del dataset
+
+Dado que contábamos con un dataset ya limpio y preprocesado, los cambios a implementar en esta fase fueron mínimos:
+
+* Feature engineering: creamos la variable 'BMI_WHO', que es el índice de masa corporal, calculado en base a las variables de peso y altura del dataset. Lo creamos en dos pasos, primero el valor numérico, y luego dividido en categorías (peso normal, sobrepeso, obesidad I, etc...). 
+* Partición del dataset en train, test y validation: al contar con un dataset muy grande (N > 400,000) dividimos el mismo en conjuntos de train, test y validation en proporción 60-20-20.
+* Estandarización del dataset: como paso previo e imprescindible a crear clusters o incluso para calcular la Información Mutua (paso 4), es necesario estandarizar el dataset en cada una de las particiones. Para lo cual utilizamos el método StandardScaler().
+* Transponer filas y columnas: Para hacer clustering de variables en vez de personas/casos/observaciones, hay que transponer filas y columnas, de este modo, las variables pasan a ser las "observaciones" y las personas, características similares en función de los que luego crear los clusters.
+
+### 2. Agrupación de variables: clustering
+
+Utilizamos el algoritmo KMeans para elaborar clusters una vez hecha la estandarización y transposición del dataset. 
+1. Definición de índices de calidad de los clusters: Silhouette Coefficient, Calinski-Harabasz Index, Davies-Bouldin Index y Dunn Index.
+2. Creación de un bucle para computar de 2 a 9 clusters, con los hiperparámetros fijados en init= k-means++ y máximo 100 iteraciones. En este bucle adjuntamos ya líneas de código para añadir columnas al dataset con los clusters, así como visualizaciones de la frecuencia de variables por cada cluster y los resultados de los índices/métricas de calidad de los clusters.
+
+
