@@ -104,13 +104,27 @@ Dado que contábamos con un dataset ya limpio y preprocesado, los cambios a impl
 
 * Feature engineering: creamos la variable 'BMI_WHO', que es el índice de masa corporal, calculado en base a las variables de peso y altura del dataset. Lo creamos en dos pasos, primero el valor numérico, y luego dividido en categorías (peso normal, sobrepeso, obesidad I, etc...). 
 * Partición del dataset en train, test y validation: al contar con un dataset muy grande (N > 400,000) dividimos el mismo en conjuntos de train, test y validation en proporción 60-20-20.
-* Estandarización del dataset: como paso previo e imprescindible a crear clusters o incluso para calcular la Información Mutua (paso 4), es necesario estandarizar el dataset en cada una de las particiones. Para lo cual utilizamos el método StandardScaler().
-* Transponer filas y columnas: Para hacer clustering de variables en vez de personas/casos/observaciones, hay que transponer filas y columnas, de este modo, las variables pasan a ser las "observaciones" y las personas, características similares en función de los que luego crear los clusters.
+* Estandarización del dataset: como paso previo e imprescindible a crear clústeres o incluso para calcular la Información Mutua (paso 4), es necesario estandarizar el dataset en cada una de las particiones. Para lo cual utilizamos el método StandardScaler().
+* Transponer filas y columnas: Para hacer clustering de variables en vez de personas/casos/observaciones, hay que transponer filas y columnas, de este modo, las variables pasan a ser las "observaciones" y las personas, características similares en función de los que luego crear los clústeres.
 
 ### 2. Agrupación de variables: clustering
 
-Utilizamos el algoritmo KMeans para elaborar clusters una vez hecha la estandarización y transposición del dataset. 
+Utilizamos el algoritmo KMeans para elaborar clústeres una vez hecha la estandarización y transposición del dataset. 
 1. Definición de índices de calidad de los clusters: Silhouette Coefficient, Calinski-Harabasz Index, Davies-Bouldin Index y Dunn Index.
-2. Creación de un bucle para computar de 2 a 9 clusters, con los hiperparámetros fijados en init= k-means++ y máximo 100 iteraciones. En este bucle adjuntamos ya líneas de código para añadir columnas al dataset con los clusters, así como visualizaciones de la frecuencia de variables por cada cluster y los resultados de los índices/métricas de calidad de los clusters.
+2. Creación de un bucle para computar de 2 a 9 clústeres, con los hiperparámetros fijados en init= k-means++ y máximo 100 iteraciones. En este bucle adjuntamos ya líneas de código para añadir columnas al dataset con los clústeres, así como visualizaciones de la frecuencia de variables por cada clúster y los resultados de los índices/métricas de calidad de los clústeres.
+
+# 7) Soluciones intentadas sin éxito
+
+* Para la fase 2, creación de clúster de variables. Realizamos dos primeros análisis que no condujeron a soluciones adecuadas.
+En una primera instancia, aplicamos GridSearch() para buscar los mejores hiperparámetros para el Kmeans(). Aunque esto en sí es adecuado, implicaba un coste computacional elevado, haciendo que el cálculo de los clústeres fuese durante un promedio de 1h por cada solución de clústeres (2,3,4,5... clústeres). Tras correr el cálculo en varias ocasiones, observamos que los mejores hiperparámetros eran constantemente k-means++ y 100 iteraciones, por lo que para reducir el tiempo de cómputo en el bucle para calcular 2 a 9 clústeres, fijamos los hiperparámetros en esos valores.
+
+El segundo análisis que no condujo a una solución adecuada, fue realizar el cálculo de los clústeres tras haber hecho un doble proceso de estandarización del dataset durante el pre-procesado. Es decir, realizamos una primera estandarización antes de hacer la transposición del dataset, realizamos la transposición, y seguidamente hicimos una segunda estandarización. Realizamos esto siguiendo la lógica de considerar que la estandarización debía hacerse por columnas.
+Sin embargo, esta solución condujo a un probable problema de sobreajuste. El cómputo de los clúster generaba clústeres, no importaba el número de ellos, en los que todas las variables tendían a agruparse en un 1-2 clúster, distribuyéndose algunas de modo residual en los otros. Un ejemplo de los _outputs_ resultantes de esta exploración puede observarse en la siguiente figura:
+
+![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/8ac8ac71-32d1-456c-afd1-39ff5883a38e)
+
+
+
+# 8) Próximos pasos tras la entrega del Capstone Project
 
 
