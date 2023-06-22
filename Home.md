@@ -113,6 +113,11 @@ Utilizamos el algoritmo KMeans para elaborar clústeres una vez hecha la estanda
 1. Definición de índices de calidad de los clusters: Silhouette Coefficient, Calinski-Harabasz Index, Davies-Bouldin Index y Dunn Index.
 2. Creación de un bucle para computar de 2 a 9 clústeres, con los hiperparámetros fijados en init= k-means++ y máximo 100 iteraciones. En este bucle adjuntamos ya líneas de código para añadir columnas al dataset con los clústeres, así como visualizaciones de la frecuencia de variables por cada clúster y los resultados de los índices/métricas de calidad de los clústeres.
 
+### 3. Selección del número óptimo de clusters
+### 4. Selección de los "mejores representantes" de cada clúster: algoritmo basado en Información Mutua
+### 5. Función para automatizar la generación de combinaciones de características
+### 6. Selección de la mejor combinación de características mediante Random Forest
+
 # 7) Prueba del procedimiento en otros datasets
 
 **Guillem y Adrián**
@@ -133,4 +138,4 @@ Sin embargo, esta solución condujo a un probable problema de sobreajuste. El c�
 
 # 9) Próximos pasos tras la entrega del Capstone Project
 
-
+# 10) Conclusiones
