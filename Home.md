@@ -121,7 +121,8 @@ En una primera instancia, aplicamos GridSearch() para buscar los mejores hiperpa
 El segundo análisis que no condujo a una solución adecuada, fue realizar el cálculo de los clústeres tras haber hecho un doble proceso de estandarización del dataset durante el pre-procesado. Es decir, realizamos una primera estandarización antes de hacer la transposición del dataset, realizamos la transposición, y seguidamente hicimos una segunda estandarización. Realizamos esto siguiendo la lógica de considerar que la estandarización debía hacerse por columnas.
 Sin embargo, esta solución condujo a un probable problema de sobreajuste. El cómputo de los clúster generaba clústeres, no importaba el número de ellos, en los que todas las variables tendían a agruparse en un 1-2 clúster, distribuyéndose algunas de modo residual en los otros. Un ejemplo de los _outputs_ resultantes de esta exploración puede observarse en la siguiente figura:
 
-![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/8ac8ac71-32d1-456c-afd1-39ff5883a38e)
+![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/890ee73c-a803-4273-89fa-f5b06979f6a1)
+
 
 
 
