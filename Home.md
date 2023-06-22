@@ -113,9 +113,14 @@ Utilizamos el algoritmo KMeans para elaborar clústeres una vez hecha la estanda
 1. Definición de índices de calidad de los clusters: Silhouette Coefficient, Calinski-Harabasz Index, Davies-Bouldin Index y Dunn Index.
 2. Creación de un bucle para computar de 2 a 9 clústeres, con los hiperparámetros fijados en init= k-means++ y máximo 100 iteraciones. En este bucle adjuntamos ya líneas de código para añadir columnas al dataset con los clústeres, así como visualizaciones de la frecuencia de variables por cada clúster y los resultados de los índices/métricas de calidad de los clústeres.
 
-# 7) Soluciones intentadas sin éxito
+# 7) Prueba del procedimiento en otros datasets
 
-* Para la fase 2, creación de clúster de variables. Realizamos dos primeros análisis que no condujeron a soluciones adecuadas.
+**Guillem y Adrián**
+
+# 8) Soluciones intentadas sin éxito
+
+**Para la fase 2, creación de clúster de variables. Realizamos dos primeros análisis que no condujeron a soluciones adecuadas.**
+
 En una primera instancia, aplicamos GridSearch() para buscar los mejores hiperparámetros para el Kmeans(). Aunque esto en sí es adecuado, implicaba un coste computacional elevado, haciendo que el cálculo de los clústeres fuese durante un promedio de 1h por cada solución de clústeres (2,3,4,5... clústeres). Tras correr el cálculo en varias ocasiones, observamos que los mejores hiperparámetros eran constantemente k-means++ y 100 iteraciones, por lo que para reducir el tiempo de cómputo en el bucle para calcular 2 a 9 clústeres, fijamos los hiperparámetros en esos valores.
 
 El segundo análisis que no condujo a una solución adecuada, fue realizar el cálculo de los clústeres tras haber hecho un doble proceso de estandarización del dataset durante el pre-procesado. Es decir, realizamos una primera estandarización antes de hacer la transposición del dataset, realizamos la transposición, y seguidamente hicimos una segunda estandarización. Realizamos esto siguiendo la lógica de considerar que la estandarización debía hacerse por columnas.
@@ -126,6 +131,6 @@ Sin embargo, esta solución condujo a un probable problema de sobreajuste. El c�
 
 
 
-# 8) Próximos pasos tras la entrega del Capstone Project
+# 9) Próximos pasos tras la entrega del Capstone Project
 
 
