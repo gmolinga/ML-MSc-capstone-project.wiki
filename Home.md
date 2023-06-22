@@ -1,4 +1,4 @@
-Welcome to the ML-MSc-capstone-project wiki!
+# Welcome to the ML-MSc-capstone-project wiki!
 
 * Helena García Mieres
 * Guillem Molina Galera
