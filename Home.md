@@ -114,6 +114,21 @@ Utilizamos el algoritmo KMeans para elaborar clústeres una vez hecha la estanda
 2. Creación de un bucle para computar de 2 a 9 clústeres, con los hiperparámetros fijados en init= k-means++ y máximo 100 iteraciones. En este bucle adjuntamos ya líneas de código para añadir columnas al dataset con los clústeres, así como visualizaciones de la frecuencia de variables por cada clúster y los resultados de los índices/métricas de calidad de los clústeres.
 
 ### 3. Selección del número óptimo de clusters
+
+En el análisis anterior, obtenemos los siguientes índices:
+- Silhouette Coefficient
+- Calinski-Harabasz Index
+- Davies-Bouldin Index
+- Dunn Index
+
+Estos índices, tratan de discriminar los clusters, seleccionando aquellos con un mejor comportamiento en cuanto a su clasificación. En general, estos índices buscan que la distancia entre puntos dentro del cluster sea la mínima posible, y que la distancia con puntos de otros clusters sea alta. 
+
+Para que el código seleccione automáticamente el número de clusters idóneo, se puede hacer de dos formas:
+1: Realizando una ponderación de puntuación de índice, y que en función del comportamiento en cada índice se de una puntuación a un cluster. Por ejemplo, si tenemos 3 clusters, ordenar de peor a mejor comportamiento (1,2,3) y prorratear por el peso de cada índice. Una vez tengamos las puntuaciones, que automáticamente se quede con el número de clusters que ha obtenido un mejor comportamiento.
+2: Quedarnos directamente con el nº de clusters que tengan una mejor puntuación en el índice que tomemos como referencia, obviando el resto. 
+
+Para esta clasificación automática, el código busca en la tabla de índices cual es el cluster que ha conseguido obtener un mejor comportamiento, y lo guarda en una variable. Con ello, cada vez que el código necesite conocer el número de clusters a informar, tendrá la referencia.
+
 ### 4. Selección de los "mejores representantes" de cada clúster: algoritmo basado en Información Mutua
 ### 5. Función para automatizar la generación de combinaciones de características
 ### 6. Selección de la mejor combinación de características mediante Random Forest
