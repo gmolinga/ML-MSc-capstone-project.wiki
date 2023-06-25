@@ -115,6 +115,8 @@ Utilizamos el algoritmo KMeans para elaborar clústeres una vez hecha la estanda
 
 ### 3. Selección del número óptimo de clusters
 
+(PENDIENTE DE FINALIZAR)
+
 En el análisis anterior, obtenemos los siguientes índices:
 - Silhouette Coefficient
 - Calinski-Harabasz Index
