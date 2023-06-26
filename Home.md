@@ -9,7 +9,7 @@
 # HACIA UN ALGORITMO DE SELECCIÓN AUTOMÁTICA DE CARACTERÍSTICAS PARA MODELOS DE ML: INVESTIGACIÓN DE ESTRATEGIAS DE AGRUPACIÓN DE VARIABLES Y REDUCCIÓN DE LA DIMENSIONALIDAD
 
 
-## 1) Contexto: qué nos motivó a realizar este tipo de trabajo**
+## 1) Contexto: qué nos motivó a realizar este tipo de trabajo
 En machine learning, la selección de características (_features_) o variables predictoras de un determinado _outcome_ o variable a predecir, suele hacerse mediante procedimientos manuales, es decir, es el científico de datos el que manualmente hace diversas exploraciones y análisis de datos, para ir incluyendo una a una las variables predictoras en el modelo. Este proceso puede consumir mucho tiempo y recursos, además de depender altamente de tener conocimiento experto en el campo del modelo que se está creando.
 
 Sin embargo, muchas veces podemos trabajar en temáticas alejadas de nuestro conocimiento y no disponer de una fuente de conocimiento experto que confirme que la inclusión de determinadas características tenga sentido o no.
