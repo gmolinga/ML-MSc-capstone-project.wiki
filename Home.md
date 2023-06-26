@@ -165,7 +165,8 @@ El primero, es generar las combinaciones, para lo cual intentamos automatizarlo 
 
 Esta función genera todas las combinaciones posibles de variables de los grupos especificados, limitando el número de variables de cada grupo en función de max_sizes_list. Cada combinación debe tener como mínimo n_variables mínimas y como máximo n_variables máximas.
 
-La dificultad de esta función es que puede llegar a crear millones de combinaciones de variables, aumentando el número exponencialmente según aumenta el espacio temporal
+La dificultad de esta función es que puede llegar a crear millones de combinaciones de variables, aumentando el número exponencialmente según aumenta el espacio temporal.
+
 Una solución que probamos aquí fue optimizarla incluyéndole un generador. Los generadores son útiles cuando trabajamos con grandes cantidades de datos que no queremos cargar todos a la vez en la memoria. En lugar de devolver todos los resultados a la vez (como haría una función normal), un generador 'produce' los resultados uno por uno, y solo calcula el próximo resultado cuando se le solicita.
 
 ### 6. Selección de la mejor combinación de características mediante Random Forest
@@ -191,3 +192,7 @@ Sin embargo, esta solución condujo a un probable problema de sobreajuste. El c�
 # 9) Próximos pasos tras la entrega del Capstone Project
 
 # 10) Conclusiones
+
+Durante la realización de este trabajo final de postgrado, hemos diseñado y desarrollado un los primeros pasos hacia un algoritmo eficaz para la selección automática de características, que facilitaría la construcción de clasificadores más precisos y eficientes. 
+
+Una selección adecuada de características puede mejorar significativamente la precisión del clasificador, reducir el tiempo de entrenamiento y hacer que el modelo final sea más interpretable. Este trabajo destaca la importancia de la selección de características en el aprendizaje automático y demuestra que la programación eficiente puede mejorar la eficacia de estas técnicas. Al mirar hacia el futuro, vemos un gran potencial para la mejora y expansión de este algoritmo, permitiendo su aplicación en conjuntos de datos más grandes y en una variedad de campos.
