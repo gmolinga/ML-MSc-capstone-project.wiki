@@ -132,7 +132,42 @@ Para que el código seleccione automáticamente el número de clusters idóneo, 
 Para esta clasificación automática, el código busca en la tabla de índices cual es el cluster que ha conseguido obtener un mejor comportamiento, y lo guarda en una variable. Con ello, cada vez que el código necesite conocer el número de clusters a informar, tendrá la referencia.
 
 ### 4. Selección de los "mejores representantes" de cada clúster: algoritmo basado en Información Mutua
+Existen múltiples técnicas para reducir el espacio dimensional de características. Una vez agrupadas nuestras casi 80 características en clústeres, necesitábamos un método de selección de aquellas más relevantes para el predictor de interés. Buscábamos un método sencillo, eficiente computacionalmente y que fuese independiente de la selección del modelo a entrenar posteriomente.
+
+Dadas estas premisas, probamos a elaborar un bucle que hiciese extracción de las variables de cada clúster más relacionadas con el predictor en base a la Información Mutua (MI). La MI es un método univariado de medición de relaciones entre variables, similar a la correlación, pero con la ventaja frente a esta de que capta tanto relaciones lineales como no lineales.
+Una vez estandarizada tiene las siguientes ventajas: es fácil de usar e interpretar, económica a nivel computacional, y resistente al sobreajuste.
+
+El bucle implementado indicaba extraer características de cada clúster en base al 50% de características con mayor valor estandarizado de MI con el predictor y guardarlas en un diccionario. Como resultado, este bucle reducía el número de variables de 78 a 35. Número similar de características al alcanzado con la librería featurewiz antes descrita.
+
+Aquí tenemos un ejemplo de output de dicho bucle, donde las keys indican el clúster, y los valores son las listas de variables seleccionadas:
+
+{4: ['RENTHOM1.2', 'MARITAL.5', 'X.IMPRACE.4', 'X.IMPRACE.5', 'EMPLOY1.6'],
+ 7: ['SEXVAR'],
+ 1: ['GENHLTH', 'CHECKUP1', 'EXERANY2', 'FLUSHOT7', 'MARITAL.1'],
+ 2: ['PHYSHLTH', 'EMPLOY1.8', 'DIFFALON', 'FALL12MN', 'DIFFDRES', 'DECIDE'],
+ 6: ['X.AGEG5YR',
+  'DIFFWALK',
+  'HAVARTH4',
+  'RMVTETH4',
+  'VO_CORAZON',
+  'EMPLOY1.7'],
+ 5: ['EMPLOY1.1', 'MAXDRNKS', 'ALCDAY5', 'CHILDREN', 'DRNK3GE5'],
+ 0: ['BMI_WHO'],
+ 3: ['SMOKE100', 'LCSNUMCG']}
+
+A modo de ejemplo, el clúster 0 contenía anteriormente otras variables como el peso. Sin embargo, el índice de masa corporal (BMI_WHO), una medida que relaciona peso con altura, suele ser tradicionalmente más informativo que el peso para enfermedades y otros asuntos de salud. Podemos comprobar cómo la MI capta esta asunción e indica que el BMI tiene un valor de MI que la variable peso, seleccionándola sobre esta.
+
 ### 5. Función para automatizar la generación de combinaciones de características
+
+Un paso interesante cuando generamos el espacio dimensional predictor de nuestra variable objetivo, es generar la mejor combinación de variables, es decir, aquella en que se incluyen las variables que, en conjunto, hacen una mejor predicción del resultado. Este procedimiento también suele ser manual, por lo que nos propusimos automatizarlo en dos pasos.
+
+El primero, es generar las combinaciones, para lo cual intentamos automatizarlo con la función `def get_custom_combinations(grouped_cols_list,max_sizes_list,n_min=None,n_max=None):`
+
+Esta función genera todas las combinaciones posibles de variables de los grupos especificados, limitando el número de variables de cada grupo en función de max_sizes_list. Cada combinación debe tener como mínimo n_variables mínimas y como máximo n_variables máximas.
+
+La dificultad de esta función es que puede llegar a crear millones de combinaciones de variables, aumentando el número exponencialmente según aumenta el espacio temporal
+Una solución que probamos aquí fue optimizarla incluyéndole un generador. Los generadores son útiles cuando trabajamos con grandes cantidades de datos que no queremos cargar todos a la vez en la memoria. En lugar de devolver todos los resultados a la vez (como haría una función normal), un generador 'produce' los resultados uno por uno, y solo calcula el próximo resultado cuando se le solicita.
+
 ### 6. Selección de la mejor combinación de características mediante Random Forest
 
 # 7) Prueba del procedimiento en otros datasets
