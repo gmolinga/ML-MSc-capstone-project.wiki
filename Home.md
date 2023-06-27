@@ -113,6 +113,28 @@ Utilizamos el algoritmo KMeans para elaborar clústeres una vez hecha la estanda
 1. Definición de índices de calidad de los clusters: Silhouette Coefficient, Calinski-Harabasz Index, Davies-Bouldin Index y Dunn Index.
 2. Creación de un bucle para computar de 2 a 9 clústeres, con los hiperparámetros fijados en init= k-means++ y máximo 100 iteraciones. En este bucle adjuntamos ya líneas de código para añadir columnas al dataset con los clústeres, así como visualizaciones de la frecuencia de variables por cada clúster y los resultados de los índices/métricas de calidad de los clústeres.
 
+En una primera aproximación, seleccionamos de modo manual el número óptimo de clústeres, en base a observar en qué punto los índices de calidad de la solución no mejoraban más o incluso daban el salto a empeorar.
+
+Dado esto, para un análisis preliminar del sentido de los clústeres, elegimos la distribución de 8 clústeres y la almacenamos en un diccionario:
+![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/3da4c426-87a8-41bd-a7fb-1bb5ac5d82ff)
+
+El output del diccionario fue así: 
+Valor: 4 - Filas: ['X.STATE', 'MARITAL.5', 'RENTHOM1.2', 'RENTHOM1.3', 'EMPLOY1.4', 'EMPLOY1.6', 'X.IMPRACE.2', 'X.IMPRACE.3', 'X.IMPRACE.4', 'X.IMPRACE.5', 'X.IMPRACE.6']
+Valor: 7 - Filas: ['SEXVAR', 'SEATBELT', 'EMPLOY1.5']
+Valor: 1 - Filas: ['GENHLTH', 'HLTHPLN1', 'CHECKUP1', 'EXERANY2', 'SLEPTIM1', 'LASTDEN4', 'EDUCA', 'FLUSHOT7', 'X.INCOMG', 'MARITAL.1', 'RENTHOM1.1']
+Valor: 2 - Filas: ['PHYSHLTH', 'MENTHLTH', 'POORHLTH', 'MEDCOST', 'ASTHMA3', 'ASTHNOW', 'ADDEPEV3', 'BLIND', 'DECIDE', 'DIFFDRES', 'DIFFALON', 'SMOKDAY2', 'FALL12MN', 'CIMEMLOS', 'MARITAL.4', 'EMPLOY1.3', 'EMPLOY1.8']
+Valor: 6 - Filas: ['PERSDOC2', 'CVDSTRK3', 'CHCSCNCR', 'CHCOCNCR', 'CHCCOPD2', 'HAVARTH4', 'CHCKDNY2', 'RMVTETH4', 'DEAF', 'DIFFWALK', 'X.AGEG5YR', 'MARITAL.2', 'MARITAL.3', 'EMPLOY1.7', 'X.IMPRACE.1', 'VO_CORAZON']
+Valor: 5 - Filas: ['CHILDREN', 'USENOW3', 'ALCDAY5', 'DRNK3GE5', 'MAXDRNKS', 'HIVRISK5', 'ECIGNOW', 'MARITAL.6', 'EMPLOY1.1', 'EMPLOY1.2']
+Valor: 0 - Filas: ['WEIGHT2', 'HEIGHT3', 'BMI_WHO']
+Valor: 3 - Filas: ['SMOKE100', 'LCSFIRST', 'LCSLAST', 'LCSNUMCG']
+
+Esta primera exploración nos permitió confirmar que la idea de agrupar las variables mediante clustering era adecuada. Aunque no es sustituto del conocimiento experto, utilizar clustering para agrupar variables por su similar comportamiento en el dataset parece una buena estrategia en ausencia de este.
+A modo de ejemplos: 
+* El cluster 0 agrupa las variables de peso, altura, y el BMI (índice de masa corporal). A más altura, hay tendencia a tener también mayor peso, y el BMI es un cómputo del peso y la altura
+* El cluster 3 agrupa variables que parecen representar a personas con problemas de salud y pobre funcionalidad, pues son todas variables que tienden a puntuar positivo en este perfil de paciente: pobres percepciones subjetivas de salud física, mental y general (PHYSHLTH, MENTHLTH, POORHLTH), asma ('ASTHMA3', 'ASTHNOW'), ceguera (BLIND), presencia de dificultades funcionales para actividades cotidianas (DIFFALON), vestirse (DIFFDRES), o en lo cognitivo (DECIDE) o haber tenido caídas (FALL12MN).
+* El cluster 3 agrupa 4 variables sobre el consumo de tabaco, como que este sea elevado (SMOKE100), edades a las que empezó y dejó de fumar ('LCSFIRST', 'LCSLAST'), o número de cigarrillos que fuma actualmente (LCSNUMCG)
+
+
 ### 3. Selección del número óptimo de clusters
 
 (PENDIENTE DE FINALIZAR)
