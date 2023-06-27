@@ -87,7 +87,7 @@ Nos parecieron una opción muy interesante, especialmente los valores shapley, p
 
 Queríamos técnicas computacionalmente eficientes y previas a entrenar un modelo. 
 
-# 6) Procedimiento de creación del algoritmo
+## 6) Procedimiento de creación del algoritmo
 
 Pasos para seleccionar características:
 
@@ -119,14 +119,14 @@ Dado esto, para un análisis preliminar del sentido de los clústeres, elegimos 
 ![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/3da4c426-87a8-41bd-a7fb-1bb5ac5d82ff)
 
 El output del diccionario fue así: 
-Valor: 4 - Filas: ['X.STATE', 'MARITAL.5', 'RENTHOM1.2', 'RENTHOM1.3', 'EMPLOY1.4', 'EMPLOY1.6', 'X.IMPRACE.2', 'X.IMPRACE.3', 'X.IMPRACE.4', 'X.IMPRACE.5', 'X.IMPRACE.6']
-Valor: 7 - Filas: ['SEXVAR', 'SEATBELT', 'EMPLOY1.5']
-Valor: 1 - Filas: ['GENHLTH', 'HLTHPLN1', 'CHECKUP1', 'EXERANY2', 'SLEPTIM1', 'LASTDEN4', 'EDUCA', 'FLUSHOT7', 'X.INCOMG', 'MARITAL.1', 'RENTHOM1.1']
-Valor: 2 - Filas: ['PHYSHLTH', 'MENTHLTH', 'POORHLTH', 'MEDCOST', 'ASTHMA3', 'ASTHNOW', 'ADDEPEV3', 'BLIND', 'DECIDE', 'DIFFDRES', 'DIFFALON', 'SMOKDAY2', 'FALL12MN', 'CIMEMLOS', 'MARITAL.4', 'EMPLOY1.3', 'EMPLOY1.8']
-Valor: 6 - Filas: ['PERSDOC2', 'CVDSTRK3', 'CHCSCNCR', 'CHCOCNCR', 'CHCCOPD2', 'HAVARTH4', 'CHCKDNY2', 'RMVTETH4', 'DEAF', 'DIFFWALK', 'X.AGEG5YR', 'MARITAL.2', 'MARITAL.3', 'EMPLOY1.7', 'X.IMPRACE.1', 'VO_CORAZON']
-Valor: 5 - Filas: ['CHILDREN', 'USENOW3', 'ALCDAY5', 'DRNK3GE5', 'MAXDRNKS', 'HIVRISK5', 'ECIGNOW', 'MARITAL.6', 'EMPLOY1.1', 'EMPLOY1.2']
-Valor: 0 - Filas: ['WEIGHT2', 'HEIGHT3', 'BMI_WHO']
-Valor: 3 - Filas: ['SMOKE100', 'LCSFIRST', 'LCSLAST', 'LCSNUMCG']
+* Valor: 4 - Filas: ['X.STATE', 'MARITAL.5', 'RENTHOM1.2', 'RENTHOM1.3', 'EMPLOY1.4', 'EMPLOY1.6', 'X.IMPRACE.2', 'X.IMPRACE.3', 'X.IMPRACE.4', 'X.IMPRACE.5', 'X.IMPRACE.6']
+* Valor: 7 - Filas: ['SEXVAR', 'SEATBELT', 'EMPLOY1.5']
+* Valor: 1 - Filas: ['GENHLTH', 'HLTHPLN1', 'CHECKUP1', 'EXERANY2', 'SLEPTIM1', 'LASTDEN4', 'EDUCA', 'FLUSHOT7', 'X.INCOMG', 'MARITAL.1', 'RENTHOM1.1']
+* Valor: 2 - Filas: ['PHYSHLTH', 'MENTHLTH', 'POORHLTH', 'MEDCOST', 'ASTHMA3', 'ASTHNOW', 'ADDEPEV3', 'BLIND', 'DECIDE', 'DIFFDRES', 'DIFFALON', 'SMOKDAY2', 'FALL12MN', 'CIMEMLOS', 'MARITAL.4', 'EMPLOY1.3', 'EMPLOY1.8']
+* Valor: 6 - Filas: ['PERSDOC2', 'CVDSTRK3', 'CHCSCNCR', 'CHCOCNCR', 'CHCCOPD2', 'HAVARTH4', 'CHCKDNY2', 'RMVTETH4', 'DEAF', 'DIFFWALK', 'X.AGEG5YR', 'MARITAL.2', 'MARITAL.3', 'EMPLOY1.7', 'X.IMPRACE.1', 'VO_CORAZON']
+* Valor: 5 - Filas: ['CHILDREN', 'USENOW3', 'ALCDAY5', 'DRNK3GE5', 'MAXDRNKS', 'HIVRISK5', 'ECIGNOW', 'MARITAL.6', 'EMPLOY1.1', 'EMPLOY1.2']
+* Valor: 0 - Filas: ['WEIGHT2', 'HEIGHT3', 'BMI_WHO']
+* Valor: 3 - Filas: ['SMOKE100', 'LCSFIRST', 'LCSLAST', 'LCSNUMCG']
 
 Esta primera exploración nos permitió confirmar que la idea de agrupar las variables mediante clustering era adecuada. Aunque no es sustituto del conocimiento experto, utilizar clustering para agrupar variables por su similar comportamiento en el dataset parece una buena estrategia en ausencia de este.
 A modo de ejemplos: 
