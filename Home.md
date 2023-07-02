@@ -136,6 +136,15 @@ A modo de ejemplos:
 
 Adicionalmente, se ha realizado la clasificación por clusters mediante el enfoque alternativo del K-means Espectral, el cual tiene en cuenta la correlación entre variables. Viendo los resultados de estas agrupaciones, en todas las agrupaciones, hay un cluster que absorbe la gran mayoría de variables, perdiendo diferenciación y clasificando únicamente aquellas variables que son muy características. Analizando los índices de la agrupación mediante K-Means espectral, vemos que todos los índices presentan un peor comportamiento que si realizamos el proceso de clusterización por K-Means.
 
+A continuación añadimos la visualización de los clusters de características utilizando técnicas de reducción de dimensionalidad:
+
+- TSNE
+
+
+
+- UMAP
+
+
 ### 3. Selección del número óptimo de clusters
 
 En el análisis anterior, obtenemos los siguientes índices:
