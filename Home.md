@@ -207,11 +207,14 @@ Los pasos que realiza el código son los siguientes
    5. Una vez finalizada la ronda, y habernos quedado con la mejor variable de cada cluster, se repite el ciclo.
   
 El ciclo parará cuando: 
+
     - El accuracy del modelo no mejore al añadir la mejor variable disponible del cluster. Teniendo en cuenta que es posible que uno de los clusters no 
       mejore el modelo, pero los que vengan detrás si, se han permitido un total de 2 strikes, parándose el código tras el tercero. Además, este 
       stopper solo actuará a partir de la segunda vuelta de asignación de variables. Por ello, a partir de la segunda vuelta, la tercera vez que el 
       accuracy del modelo con la nueva variable introducida sea inferior al que teníamos, se parará la ejecución.
+
     - Lleguemos a la cantidad tope de variables (hemos seleccionado un límite de 20 variables)
+
     - Se agoten las variables a seleccionar (en este caso, teniendo en cuenta que tenemos 8 clusters, y que el mínimo de variables por cluster son 3, 
       tendríamos 24 como máximo. Dado que el stopper de variables lo tenemos en 20, este límite no nos afectaría en el caso analizado)
 
