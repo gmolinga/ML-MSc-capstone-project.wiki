@@ -134,6 +134,7 @@ A modo de ejemplos:
 * El cluster 3 agrupa variables que parecen representar a personas con problemas de salud y pobre funcionalidad, pues son todas variables que tienden a puntuar positivo en este perfil de paciente: pobres percepciones subjetivas de salud física, mental y general (PHYSHLTH, MENTHLTH, POORHLTH), asma ('ASTHMA3', 'ASTHNOW'), ceguera (BLIND), presencia de dificultades funcionales para actividades cotidianas (DIFFALON), vestirse (DIFFDRES), o en lo cognitivo (DECIDE) o haber tenido caídas (FALL12MN).
 * El cluster 3 agrupa 4 variables sobre el consumo de tabaco, como que este sea elevado (SMOKE100), edades a las que empezó y dejó de fumar ('LCSFIRST', 'LCSLAST'), o número de cigarrillos que fuma actualmente (LCSNUMCG)
 
+Adicionalmente, se ha realizado la clasificación por clusters mediante el enfoque alternativo del K-means Espectral, el cual tiene en cuenta la correlación entre variables. Viendo los resultados de estas agrupaciones, en todas las agrupaciones, hay un cluster que absorbe la gran mayoría de variables, perdiendo diferenciación y clasificando únicamente aquellas variables que son muy características. Analizando los índices de la agrupación mediante K-Means espectral, vemos que todos los índices presentan un peor comportamiento que si realizamos el proceso de clusterización por K-Means.
 
 ### 3. Selección del número óptimo de clusters
 
