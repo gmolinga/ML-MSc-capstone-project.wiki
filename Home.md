@@ -137,8 +137,6 @@ A modo de ejemplos:
 
 ### 3. Selección del número óptimo de clusters
 
-(PENDIENTE DE FINALIZAR)
-
 En el análisis anterior, obtenemos los siguientes índices:
 - Silhouette Coefficient
 - Calinski-Harabasz Index
@@ -147,9 +145,9 @@ En el análisis anterior, obtenemos los siguientes índices:
 
 Estos índices, tratan de discriminar los clusters, seleccionando aquellos con un mejor comportamiento en cuanto a su clasificación. En general, estos índices buscan que la distancia entre puntos dentro del cluster sea la mínima posible, y que la distancia con puntos de otros clusters sea alta. 
 
-Para que el código seleccione automáticamente el número de clusters idóneo, se puede hacer de dos formas:
-1: Realizando una ponderación de puntuación de índice, y que en función del comportamiento en cada índice se de una puntuación a un cluster. Por ejemplo, si tenemos 3 clusters, ordenar de peor a mejor comportamiento (1,2,3) y prorratear por el peso de cada índice. Una vez tengamos las puntuaciones, que automáticamente se quede con el número de clusters que ha obtenido un mejor comportamiento.
-2: Quedarnos directamente con el nº de clusters que tengan una mejor puntuación en el índice que tomemos como referencia, obviando el resto. 
+El planteamiento inicial, era desarrollar un código que fuese capaz de, teniendo en cuenta los cuatro índices, seleccionar el número de clusters óptimo. Finalmente, se descartó debido a que realizar una media o asignar una puntuación según el índice, nos podía llevar a resultados erróneos. Como ejemplo, imaginemos que el índice A y el índice B nos dicen que lo óptimo son 4 clusters y los índices C y D nos dicen 8 clusters. Si tomásemos la media, serían 6 clusters. 6 clusters no es la selección óptima, dado que lo óptimo serían 4 u 8 clusters, y probablemente, haya más agrupaciones de clusters que sean mejores que la escogida.
+
+Por ello, teniendo en cuenta que el coeficiente de silueta es el coeficiente que se utiliza de forma más generalizada, y que, seleccionando un índice, tendremos una decisión más clara, se ha optado por tener en cuenta este coeficiente para seleccionar el número de clusters óptimo.
 
 Para esta clasificación automática, el código busca en la tabla de índices cual es el cluster que ha conseguido obtener un mejor comportamiento, y lo guarda en una variable. Con ello, cada vez que el código necesite conocer el número de clusters a informar, tendrá la referencia.
 
@@ -192,6 +190,27 @@ La dificultad de esta función es que puede llegar a crear millones de combinaci
 Una solución que probamos aquí fue optimizarla incluyéndole un generador. Los generadores son útiles cuando trabajamos con grandes cantidades de datos que no queremos cargar todos a la vez en la memoria. En lugar de devolver todos los resultados a la vez (como haría una función normal), un generador 'produce' los resultados uno por uno, y solo calcula el próximo resultado cuando se le solicita.
 
 ### 6. Selección de la mejor combinación de características mediante Random Forest
+
+Para realizar la mejor combinación de características, se ha trabajado en combinar Random Forest, con la metodología FeatureForwardSelection a través de clusters. El objetivo de ello, es realizar un enfoque híbrido, que pueda por ello adaptarse a diversos conjuntos de datos. El funcionamiento es el siguiente:
+
+Por ello, se seleccionará la variable de cada cluster que mejor accuracy tenga en el modelo. Una vez seleccionada, se añadirá al modelo, y se probará dicha variable con las del siguiente cluster, quedándonos con la que mejor se adapte a este.
+
+Los pasos que realiza el código son los siguientes
+   1. Se realiza una comprobación del número de variables de cada cluster. Se iterará, como máximo, el número de veces que coincida con el total de 
+      variables del cluster más reducido. Por ejemplo, si tenemos 4 clusters, de 4,6,3 y 6 variables, se iterará un máximo de 3 veces, dado que será el 
+      máximo de veces que podremos pasar por cada uno de los clusters.
+   2. Para el primer cluster, el código prueba, mediante random forest, cual es la variable que tiene un mayor accuracy. Esta variable, será por tanto, 
+      la que mejor prediga del cluster. Se almacena en la variable "variables_escogidas".
+   3. Para el segundo cluster, el código añade, a parte de la variable del segundo cluster, aquellas que estén incluidas en la lista de  
+      "variables_escogidas". Nos quedaremos por tanto, con aquella variable, que combinada con las que ya han sido seleccionadas, de un mejor accuracy.
+   4. Para los siguientes clusters el comportamiento es el mismo que en el segundo cluster.
+   5. Una vez finalizada la ronda, y habernos quedado con la mejor variable de cada cluster, se repite el ciclo.
+   6. El ciclo parará cuando: 
+      - El accuracy del modelo no mejore al añadir la mejor variable disponible del cluster
+      - Lleguemos a la cantidad tope de variables (hemos seleccionado un límite de 20 variables)
+      - Se agoten las variables a seleccionar (en este caso, teniendo en cuenta que tenemos 8 clusters, y que el mínimo de variables por cluster son 3, 
+        tendríamos 24 como máximo. Dado que el stopper de variables lo tenemos en 20, este límite no nos afectaría en el caso analizado)
+
 
 # 7) Prueba del procedimiento en otros datasets
 
