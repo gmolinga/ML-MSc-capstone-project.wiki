@@ -140,10 +140,11 @@ A continuación añadimos la visualización de los clusters de características 
 
 - TSNE
 
-
+![TSNE visualization](https://github.com/gmolinga/ML-MSc-capstone-project/blob/main/documentation/assets/tsne-visualization.png)
 
 - UMAP
 
+![UMAP visualization](https://github.com/gmolinga/ML-MSc-capstone-project/blob/main/documentation/assets/umap-visualization.png)
 
 ### 3. Selección del número óptimo de clusters
 
