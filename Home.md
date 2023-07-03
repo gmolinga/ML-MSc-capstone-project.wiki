@@ -134,6 +134,15 @@ A modo de ejemplos:
 * El cluster 3 agrupa variables que parecen representar a personas con problemas de salud y pobre funcionalidad, pues son todas variables que tienden a puntuar positivo en este perfil de paciente: pobres percepciones subjetivas de salud física, mental y general (PHYSHLTH, MENTHLTH, POORHLTH), asma ('ASTHMA3', 'ASTHNOW'), ceguera (BLIND), presencia de dificultades funcionales para actividades cotidianas (DIFFALON), vestirse (DIFFDRES), o en lo cognitivo (DECIDE) o haber tenido caídas (FALL12MN).
 * El cluster 3 agrupa 4 variables sobre el consumo de tabaco, como que este sea elevado (SMOKE100), edades a las que empezó y dejó de fumar ('LCSFIRST', 'LCSLAST'), o número de cigarrillos que fuma actualmente (LCSNUMCG)
 
+A continuación añadimos la visualización de los clústeres de características utilizando técnicas de reducción de dimensionalidad:
+
+- TSNE
+
+![TSNE visualization](https://github.com/gmolinga/ML-MSc-capstone-project/blob/main/documentation/assets/tsne-visualization.png)
+
+- UMAP
+
+![UMAP visualization](https://github.com/gmolinga/ML-MSc-capstone-project/blob/main/documentation/assets/umap-visualization.png)
 
 ### 3. Selección del número óptimo de clusters
 
@@ -150,6 +159,10 @@ El planteamiento inicial, era desarrollar un código que fuese capaz de, teniend
 Por ello, teniendo en cuenta que el coeficiente de silueta es el coeficiente que se utiliza de forma más generalizada, y que, seleccionando un índice, tendremos una decisión más clara, se ha optado por tener en cuenta este coeficiente para seleccionar el número de clusters óptimo.
 
 Para esta clasificación automática, el código busca en la tabla de índices cual es el cluster que ha conseguido obtener un mejor comportamiento, y lo guarda en una variable. Con ello, cada vez que el código necesite conocer el número de clusters a informar, tendrá la referencia.
+En nuestro caso, dicho código encuentra que la mejor solución es aquella que agrupa las variables en 8 clústeres, cumpliendose lo que habíamos observado manualmente.
+
+![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/5427aeec-4427-42f0-9789-6b517dfe7d91)
+
 
 ### 4. Selección de los "mejores representantes" de cada clúster: algoritmo basado en Información Mutua
 Existen múltiples técnicas para reducir el espacio dimensional de características. Una vez agrupadas nuestras casi 80 características en clústeres, necesitábamos un método de selección de aquellas más relevantes para el predictor de interés. Buscábamos un método sencillo, eficiente computacionalmente y que fuese independiente de la selección del modelo a entrenar posteriomente.
@@ -211,9 +224,21 @@ El ciclo parará cuando:
   mejore el modelo, pero los que vengan detrás si, se han permitido un total de 2 strikes, parándose el código tras el tercero. Además, este stopper solo 
   actuará a partir de la segunda vuelta de asignación de variables. Por ello, a partir de la segunda vuelta, la tercera vez que el accuracy del modelo 
   con la nueva variable introducida sea inferior al que teníamos, se parará la ejecución.
-- Lleguemos a la cantidad tope de variables (hemos seleccionado un límite de 20 variables)
+- Lleguemos a la cantidad tope de variables (hemos seleccionado un límite de 20 variables predictoras)
 - Se agoten las variables a seleccionar (en este caso, teniendo en cuenta que tenemos 8 clusters, y que el mínimo de variables por cluster son 3, 
   tendríamos 24 como máximo. Dado que el stopper de variables lo tenemos en 20, este límite no nos afectaría en el caso analizado)
+
+### 7. Obtener la combinación con el mejor valor en la métrica que nos interese
+
+El último paso, quizá el más sencillo a nivel de cómputo de todos, es automatizar la selección de la combinación de características que haga mejor predicción de nuestra variable objetivo, en la métrica que sea de interés.
+En nuestro caso, al ser un clasificador, y de clases bastante desbalanceadas, elegimos el valor de área bajo la curva (AUC). El es un buen índice del rendimiento de un clasificador porque tiene en cuenta la capacidad del clasificador para discriminar entre clases en todo el rango de posibles umbrales de clasificación.
+El AUC es preferible en muchos casos porque es independiente del umbral de clasificación y proporciona una evaluación global del rendimiento del clasificador. Además, el AUC es robusto ante desequilibrios en la distribución de las clases y es útil cuando las tasas de falsos positivos y falsos negativos tienen un costo desigual.
+
+Un valor de AUC cercano a 1 indica un buen rendimiento del clasificador, ya que significa que tiene una alta sensibilidad y una baja tasa de falsos positivos en comparación con otros clasificadores.
+
+El siguiente código selecciona, en la tabla de combinaciones creada, aquella con el mejor valor en el AUC, y el output generado devuelve una lista con las características de dicho AUC.
+
+![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/9e38564f-daad-4c45-8b80-ad2eb94230c2)
 
 
 # 7) Otras soluciones intentadas
@@ -228,18 +253,6 @@ Sin embargo, esta solución condujo a un probable problema de sobreajuste. El c�
 ![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/890ee73c-a803-4273-89fa-f5b06979f6a1)
 
 Finalmente, un tercer análisis fue realizar la creación de clústeres mediante el enfoque alternativo del K-means Espectral, el cual tiene en cuenta la correlación entre variables. Viendo los resultados de estas agrupaciones, en todas  hay un clúster que absorbe la gran mayoría de variables, perdiendo diferenciación y clasificando únicamente aquellas variables que son muy características. Analizando los índices de la agrupación mediante K-Means espectral, vemos que todos los índices presentan un peor comportamiento que si realizamos el proceso de clusterización por K-Means.
-
-A continuación añadimos la visualización de los clústeres de características utilizando técnicas de reducción de dimensionalidad:
-
-- TSNE
-
-![TSNE visualization](https://github.com/gmolinga/ML-MSc-capstone-project/blob/main/documentation/assets/tsne-visualization.png)
-
-- UMAP
-
-![UMAP visualization](https://github.com/gmolinga/ML-MSc-capstone-project/blob/main/documentation/assets/umap-visualization.png)
-
-
 
 
 # 8) Próximos pasos tras la entrega del Capstone Project
