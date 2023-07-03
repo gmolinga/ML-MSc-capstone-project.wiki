@@ -101,7 +101,7 @@ Pasos para seleccionar características:
 4. Selección de los "mejores representantes" de cada clúster
 * 4.1. Algoritmo basado en Feature Forward Selection mediante Random Forest 
 * 4.2. Algoritmo basado en Información Mutua
-5. Función para automatizar la generación de combinaciones de características
+
 
 
 ### 1. Preprocesado: feature engineering y estandarización del dataset
