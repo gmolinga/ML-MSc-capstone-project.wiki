@@ -97,6 +97,7 @@ Pasos para seleccionar características:
 4. Selección de los "mejores representantes" de cada clúster: algoritmo basado en Información Mutua
 5. Función para automatizar la generación de combinaciones de características
 6. Selección de la mejor combinación de características mediante Random Forest
+7. Obtener la combinación con el mejor valor en la métrica que nos interese
 
 ### 1. Preprocesado: feature engineering y estandarización del dataset
 
