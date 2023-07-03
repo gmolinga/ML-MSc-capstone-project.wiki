@@ -14,7 +14,11 @@ En machine learning, la selección de características (_features_) o variables 
 
 Sin embargo, muchas veces podemos trabajar en temáticas alejadas de nuestro conocimiento y no disponer de una fuente de conocimiento experto que confirme que la inclusión de determinadas características tenga sentido o no.
 
-En este contexto, es donde planteamos investigar para generar un algoritmo para automatizar el proceso de selección de características mediante técnicas estadísticas y simulando lo más posible el conocimiento experto.
+Otra situación en la que puede ser útil automatizar la selección de características es cuando nos dan una base de datos sin un codebook adecuado que explique qué es cada variable, o incluso datasets en los que los nombres de las variables no den ninguna información sobre su naturaleza (e.g. "v1", "v2", "v3",... ).
+
+En este contexto, es donde planteamos investigar para generar un algoritmo para automatizar el proceso de selección de características mediante técnicas estadísticas y simulando lo más posible el conocimiento experto. En nuestro caso, para entrenar un clasificador.
+
+
 
 ## 2) Base de datos inicial con la que entrenar el algoritmo: datos de 2021 de la Behavioral Risk Factor Surveillance System (BRFS)
 
