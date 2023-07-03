@@ -233,17 +233,6 @@ Aquí tenemos un ejemplo de output de dicho bucle, donde las keys indican el cl�
 
 A modo de ejemplo, el clúster 0 contenía anteriormente otras variables como el peso. Sin embargo, el índice de masa corporal (BMI_WHO), una medida que relaciona peso con altura, suele ser tradicionalmente más informativo que el peso para enfermedades y otros asuntos de salud. Podemos comprobar cómo la MI capta esta asunción e indica que el BMI tiene un valor de MI que la variable peso, seleccionándola sobre esta.
 
-### 5. Función para automatizar la generación de combinaciones de características
-
-Un paso interesante cuando generamos el espacio dimensional predictor de nuestra variable objetivo, es generar la mejor combinación de variables, es decir, aquella en que se incluyen las variables que, en conjunto, hacen una mejor predicción del resultado. Este procedimiento también suele ser manual, por lo que nos propusimos automatizarlo en dos pasos.
-
-El primero, es generar las combinaciones, para lo cual intentamos automatizarlo con la función `def get_custom_combinations(grouped_cols_list,max_sizes_list,n_min=None,n_max=None):`
-
-Esta función genera todas las combinaciones posibles de variables de los grupos especificados, limitando el número de variables de cada grupo en función de max_sizes_list. Cada combinación debe tener como mínimo n_variables mínimas y como máximo n_variables máximas.
-
-La dificultad de esta función es que puede llegar a crear millones de combinaciones de variables, aumentando el número exponencialmente según aumenta el espacio temporal.
-
-Una solución que probamos aquí fue optimizarla incluyéndole un generador. Los generadores son útiles cuando trabajamos con grandes cantidades de datos que no queremos cargar todos a la vez en la memoria. En lugar de devolver todos los resultados a la vez (como haría una función normal), un generador 'produce' los resultados uno por uno, y solo calcula el próximo resultado cuando se le solicita.
 
 
 # 7) Otras soluciones intentadas
@@ -259,6 +248,17 @@ Sin embargo, esta solución condujo a un probable problema de sobreajuste. El c�
 
 Finalmente, un tercer análisis fue realizar la creación de clústeres mediante el enfoque alternativo del K-means Espectral, el cual tiene en cuenta la correlación entre variables. Viendo los resultados de estas agrupaciones, en todas  hay un clúster que absorbe la gran mayoría de variables, perdiendo diferenciación y clasificando únicamente aquellas variables que son muy características. Analizando los índices de la agrupación mediante K-Means espectral, vemos que todos los índices presentan un peor comportamiento que si realizamos el proceso de clusterización por K-Means.
 
+**Función para automatizar la generación de combinaciones de características**
+
+Un paso interesante cuando generamos el espacio dimensional predictor de nuestra variable objetivo, es generar la mejor combinación de variables, es decir, aquella en que se incluyen las variables que, en conjunto, hacen una mejor predicción del resultado. Este procedimiento también suele ser manual, por lo que nos propusimos automatizarlo en dos pasos.
+
+El primero, es generar las combinaciones, para lo cual intentamos automatizarlo con la función `def get_custom_combinations(grouped_cols_list,max_sizes_list,n_min=None,n_max=None):`
+
+Esta función genera todas las combinaciones posibles de variables de los grupos especificados, limitando el número de variables de cada grupo en función de max_sizes_list. Cada combinación debe tener como mínimo n_variables mínimas y como máximo n_variables máximas.
+
+La dificultad de esta función es que puede llegar a crear millones de combinaciones de variables, aumentando el número exponencialmente según aumenta el espacio temporal.
+
+Una solución que probamos aquí fue optimizarla incluyéndole un generador. Los generadores son útiles cuando trabajamos con grandes cantidades de datos que no queremos cargar todos a la vez en la memoria. En lugar de devolver todos los resultados a la vez (como haría una función normal), un generador 'produce' los resultados uno por uno, y solo calcula el próximo resultado cuando se le solicita.
 
 # 8) Próximos pasos tras la entrega del Capstone Project
 
