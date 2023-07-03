@@ -211,23 +211,23 @@ Una solución que probamos aquí fue optimizarla incluyéndole un generador. Los
 
 Para realizar la mejor combinación de características, se ha trabajado en combinar Random Forest, con la metodología FeatureForwardSelection a través de clusters. El objetivo de ello, es realizar un enfoque híbrido, que pueda por ello adaptarse a diversos conjuntos de datos. 
 
-Por ello, se seleccionará la variable de cada cluster que mejor accuracy tenga en el modelo. Una vez seleccionada, se añadirá al modelo, y se probará dicha variable con las del siguiente cluster, quedándonos con la que mejor se adapte a este.
+Por ello, se seleccionará la variable de cada cluster que tenga mayor AUC en el modelo. Una vez seleccionada, se añadirá al modelo, y se probará dicha variable con las del siguiente cluster, quedándonos con la que mejor se adapte a este.
 
 Los pasos que realiza el código son los siguientes
    1. Se realiza una comprobación del número de variables de cada cluster. Se iterará, como máximo, el número de veces que coincida con el total de 
       variables del cluster más reducido. Por ejemplo, si tenemos 4 clusters, de 4,6,3 y 6 variables, se iterará un máximo de 3 veces, dado que será el 
       máximo de veces que podremos pasar por cada uno de los clusters.
-   2. Para el primer cluster, el código prueba, mediante random forest, cual es la variable que tiene un mayor accuracy. Esta variable, será por tanto, 
+   2. Para el primer cluster, el código prueba, mediante random forest, cual es la variable que tiene un mayor AUC. Esta variable, será por tanto, 
       la que mejor prediga del cluster. Se almacena en la variable "variables_escogidas".
    3. Para el segundo cluster, el código añade, a parte de la variable del segundo cluster, aquellas que estén incluidas en la lista de  
-      "variables_escogidas". Nos quedaremos por tanto, con aquella variable, que combinada con las que ya han sido seleccionadas, de un mejor accuracy.
+      "variables_escogidas". Nos quedaremos por tanto, con aquella variable, que combinada con las que ya han sido seleccionadas, de un mejor AUC.
    4. Para los siguientes clusters el comportamiento es el mismo que en el segundo cluster.
    5. Una vez finalizada la ronda, y habernos quedado con la mejor variable de cada cluster, se repite el ciclo.
   
 El ciclo parará cuando: 
-- El accuracy del modelo no mejore al añadir la mejor variable disponible del cluster. Teniendo en cuenta que es posible que uno de los clusters no 
+- El AUC del modelo no mejore al añadir la mejor variable disponible del cluster. Teniendo en cuenta que es posible que uno de los clusters no 
   mejore el modelo, pero los que vengan detrás si, se han permitido un total de 2 strikes, parándose el código tras el tercero. Además, este stopper solo 
-  actuará a partir de la segunda vuelta de asignación de variables. Por ello, a partir de la segunda vuelta, la tercera vez que el accuracy del modelo 
+  actuará a partir de la segunda vuelta de asignación de variables. Por ello, a partir de la segunda vuelta, la tercera vez que el AUC del modelo 
   con la nueva variable introducida sea inferior al que teníamos, se parará la ejecución.
 - Lleguemos a la cantidad tope de variables (hemos seleccionado un límite de 20 variables predictoras)
 - Se agoten las variables a seleccionar (en este caso, teniendo en cuenta que tenemos 8 clusters, y que el mínimo de variables por cluster son 3, 
