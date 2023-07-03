@@ -102,7 +102,7 @@ Pasos para seleccionar características:
    4.1. Algoritmo basado en Feature Forward Selection mediante Random Forest
    4.2. Algoritmo basado en Información Mutua
 5. Función para automatizar la generación de combinaciones de características
-6. Obtener la combinación con el mejor valor en la métrica que nos interese
+
 
 ### 1. Preprocesado: feature engineering y estandarización del dataset
 
@@ -172,11 +172,17 @@ En nuestro caso, dicho código encuentra que la mejor solución es aquella que a
 
 ### 4. Selección de los "mejores representantes" de cada clúster: 
 
-Se realizan dos tipos distintos de selección de variables. Por defecto, si ejecuta con el automático, se realizará el algoritmo basado en Feature Forward Selection mediante Random Forest.
+El último paso, quizá el más sencillo a nivel de cómputo de todos, es automatizar la selección de la combinación de características que haga mejor predicción de nuestra variable objetivo, en la métrica que sea de interés.
 
 #### 4.1. Algoritmo basado en Feature Forward Selection mediante Random Forest
 
 Para realizar la mejor combinación de características, se ha trabajado en combinar Random Forest, con la metodología FeatureForwardSelection a través de clusters. El objetivo de ello, es realizar un enfoque híbrido, que pueda por ello adaptarse a diversos conjuntos de datos. 
+
+En nuestro caso, al ser un clasificador, y de clases bastante desbalanceadas, elegimos el valor de área bajo la curva (AUC). Éste es un buen índice del rendimiento de un clasificador porque tiene en cuenta la capacidad del clasificador para discriminar entre clases en todo el rango de posibles umbrales de clasificación.
+
+El AUC es preferible en muchos casos porque es independiente del umbral de clasificación y proporciona una evaluación global del rendimiento del clasificador. Además, el AUC es robusto ante desequilibrios en la distribución de las clases y es útil cuando las tasas de falsos positivos y falsos negativos tienen un costo desigual.
+
+Un valor de AUC cercano a 1 indica un buen rendimiento del clasificador, ya que significa que tiene una alta sensibilidad y una baja tasa de falsos positivos en comparación con otros clasificadores.
 
 Por ello, se seleccionará la variable de cada cluster que tenga mayor AUC en el modelo. Una vez seleccionada, se añadirá al modelo, y se probará dicha variable con las del siguiente cluster, quedándonos con la que mejor se adapte a este.
 
@@ -201,6 +207,7 @@ El ciclo parará cuando:
   tendríamos 24 como máximo. Dado que el stopper de variables lo tenemos en 20, este límite no nos afectaría en el caso analizado)
 
 #### 4.2 Algoritmo basado en Información Mutua
+
 Existen múltiples técnicas para reducir el espacio dimensional de características. Una vez agrupadas nuestras casi 80 características en clústeres, necesitábamos un método de selección de aquellas más relevantes para el predictor de interés. Buscábamos un método sencillo, eficiente computacionalmente y que fuese independiente de la selección del modelo a entrenar posteriomente.
 
 Dadas estas premisas, probamos a elaborar un bucle que hiciese extracción de las variables de cada clúster más relacionadas con el predictor en base a la Información Mutua (MI). La MI es un método univariado de medición de relaciones entre variables, similar a la correlación, pero con la ventaja frente a esta de que capta tanto relaciones lineales como no lineales.
@@ -237,20 +244,6 @@ Esta función genera todas las combinaciones posibles de variables de los grupos
 La dificultad de esta función es que puede llegar a crear millones de combinaciones de variables, aumentando el número exponencialmente según aumenta el espacio temporal.
 
 Una solución que probamos aquí fue optimizarla incluyéndole un generador. Los generadores son útiles cuando trabajamos con grandes cantidades de datos que no queremos cargar todos a la vez en la memoria. En lugar de devolver todos los resultados a la vez (como haría una función normal), un generador 'produce' los resultados uno por uno, y solo calcula el próximo resultado cuando se le solicita.
-
-
-
-### 7. Obtener la combinación con el mejor valor en la métrica que nos interese
-
-El último paso, quizá el más sencillo a nivel de cómputo de todos, es automatizar la selección de la combinación de características que haga mejor predicción de nuestra variable objetivo, en la métrica que sea de interés.
-En nuestro caso, al ser un clasificador, y de clases bastante desbalanceadas, elegimos el valor de área bajo la curva (AUC). El es un buen índice del rendimiento de un clasificador porque tiene en cuenta la capacidad del clasificador para discriminar entre clases en todo el rango de posibles umbrales de clasificación.
-El AUC es preferible en muchos casos porque es independiente del umbral de clasificación y proporciona una evaluación global del rendimiento del clasificador. Además, el AUC es robusto ante desequilibrios en la distribución de las clases y es útil cuando las tasas de falsos positivos y falsos negativos tienen un costo desigual.
-
-Un valor de AUC cercano a 1 indica un buen rendimiento del clasificador, ya que significa que tiene una alta sensibilidad y una baja tasa de falsos positivos en comparación con otros clasificadores.
-
-El siguiente código selecciona, en la tabla de combinaciones creada, aquella con el mejor valor en el AUC, y el output generado devuelve una lista con las características de dicho AUC.
-
-![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/9e38564f-daad-4c45-8b80-ad2eb94230c2)
 
 
 # 7) Otras soluciones intentadas
