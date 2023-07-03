@@ -233,9 +233,19 @@ Aquí tenemos un ejemplo de output de dicho bucle, donde las keys indican el cl�
 
 A modo de ejemplo, el clúster 0 contenía anteriormente otras variables como el peso. Sin embargo, el índice de masa corporal (BMI_WHO), una medida que relaciona peso con altura, suele ser tradicionalmente más informativo que el peso para enfermedades y otros asuntos de salud. Podemos comprobar cómo la MI capta esta asunción e indica que el BMI tiene un valor de MI que la variable peso, seleccionándola sobre esta.
 
+# 9) Convertir el procedimiento en una librería de python
 
+Una vez definido el procedimiento final al completo y validado en varios datasets, se ha realizado la conversión a una librería para python.
 
-# 7) Otras soluciones intentadas
+Para ello, hemos seguido los siguientes pasos:
+1. Convertir los bucles pendientes en funciones
+2. Crear paquetes: para esto, debemos organizar las funciones en uno o más archivos `.py`, conocidos como módulos, y almacenarlos en una carpeta con un archivo `__init__.py` para que python reconozca la carpeta como un paquete. 
+`nombre_de_carpeta/`
+    `__init__.py`
+    `my_functions.py`
+3. Crear la librería: para que otros puedan distribuir e instalar nuestro paquete, faltaría añadirle un archivo `setup.py`  en el directorio raíz de nuestro proyecto, y en este describir en qué consiste el mismo (nombre, la versión, la descripción, las dependencias, etc.)
+
+# 8) Otras soluciones intentadas
 
 **Para la fase 2, creación de clúster de variables. Realizamos tres primeros análisis que no condujeron a soluciones óptimas.**
 
@@ -260,25 +270,15 @@ La dificultad de esta función es que puede llegar a crear millones de combinaci
 
 Una solución que probamos aquí fue optimizarla incluyéndole un generador. Los generadores son útiles cuando trabajamos con grandes cantidades de datos que no queremos cargar todos a la vez en la memoria. En lugar de devolver todos los resultados a la vez (como haría una función normal), un generador 'produce' los resultados uno por uno, y solo calcula el próximo resultado cuando se le solicita.
 
-# 8) Próximos pasos tras la entrega del Capstone Project
+# 9) Próximos pasos tras la entrega del Capstone Project
 
 ### Validar el procedimiento en 3-4 datasets de diferente naturaleza de datos
 
 La validación de nuestro procedimiento en diversos conjuntos de datos es esencial para asegurar su capacidad de generalización. Cuando desarrollamos un algoritmo de aprendizaje automático en Python, o en cualquier otro lenguaje, estamos creando una herramienta que buscamos sea capaz de interpretar y aprender de los datos para hacer predicciones o inferencias. Si solo probamos nuestro algoritmo en un único dataset, podemos caer en sobreajuste, donde nuestro algoritmo se vuelve muy bueno para analizar ese conjunto de datos específico, no siendo capaz de generalizar a otros, y limitando por ello su aplicabilidad en diferentes contextos. Al probar en varios datasets, evaluamos y mejoramos su adaptabilidad y versatilidad, incrementando su fiabilidad y utilidad en variados casos de uso.
 
-### Convertir el procedimiento en una librería de python
 
-Una vez definido el procedimiento final al completo y validado en varios datasets, nuestro siguiente paso sería convertirlo en una librería para python.
 
-Para ello, tendríamos que seguir pasos como los siguientes:
-1. Convertir los bucles pendientes en funciones
-2. Crear paquetes: para esto, debemos organizar las funciones en uno o más archivos `.py`, conocidos como módulos, y almacenarlos en una carpeta con un archivo `__init__.py` para que python reconozca la carpeta como un paquete. 
-`nombre_de_carpeta/`
-    `__init__.py`
-    `my_functions.py`
-3. Crear la librería: para que otros puedan distribuir e instalar nuestro paquete, faltaría añadirle un archivo `setup.py`  en el directorio raíz de nuestro proyecto, y en este describir en qué consiste el mismo (nombre, la versión, la descripción, las dependencias, etc.)
-
-# 9) Conclusiones
+# 10) Conclusiones
 
 Durante la realización de este trabajo final de postgrado, hemos diseñado y desarrollado un los primeros pasos hacia un algoritmo eficaz para la selección automática de características, que facilitaría la construcción de clasificadores más precisos y eficientes. 
 
