@@ -233,7 +233,7 @@ Aquí tenemos un ejemplo de output de dicho bucle, donde las keys indican el cl�
 
 A modo de ejemplo, el clúster 0 contenía anteriormente otras variables como el peso. Sin embargo, el índice de masa corporal (BMI_WHO), una medida que relaciona peso con altura, suele ser tradicionalmente más informativo que el peso para enfermedades y otros asuntos de salud. Podemos comprobar cómo la MI capta esta asunción e indica que el BMI tiene un valor de MI que la variable peso, seleccionándola sobre esta.
 
-# 9) Convertir el procedimiento en una librería de python
+# 7) Convertir el procedimiento en una librería de python
 
 Una vez definido el procedimiento final al completo y validado en varios datasets, se ha realizado la conversión a una librería para python.
 
