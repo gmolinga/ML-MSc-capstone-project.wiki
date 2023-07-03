@@ -98,10 +98,11 @@ Pasos para seleccionar características:
 1. Preprocessado: feature engineering y estandarización del dataset
 2. Agrupación de características: cluster de variables
 3. Selección del número óptimo de clusters
-4. Selección de los "mejores representantes" de cada clúster: algoritmo basado en Información Mutua
+4. Selección de los "mejores representantes" de cada clúster
+   4.1. Algoritmo basado en Feature Forward Selection mediante Random Forest
+   4.2. Algoritmo basado en Información Mutua
 5. Función para automatizar la generación de combinaciones de características
-6. Selección de la mejor combinación de características mediante Random Forest
-7. Obtener la combinación con el mejor valor en la métrica que nos interese
+6. Obtener la combinación con el mejor valor en la métrica que nos interese
 
 ### 1. Preprocesado: feature engineering y estandarización del dataset
 
@@ -169,7 +170,37 @@ En nuestro caso, dicho código encuentra que la mejor solución es aquella que a
 ![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/5427aeec-4427-42f0-9789-6b517dfe7d91)
 
 
-### 4. Selección de los "mejores representantes" de cada clúster: algoritmo basado en Información Mutua
+### 4. Selección de los "mejores representantes" de cada clúster: 
+
+Se realizan dos tipos distintos de selección de variables. Por defecto, si ejecuta con el automático, se realizará el algoritmo basado en Feature Forward Selection mediante Random Forest.
+
+#### 4.1. Algoritmo basado en Feature Forward Selection mediante Random Forest
+
+Para realizar la mejor combinación de características, se ha trabajado en combinar Random Forest, con la metodología FeatureForwardSelection a través de clusters. El objetivo de ello, es realizar un enfoque híbrido, que pueda por ello adaptarse a diversos conjuntos de datos. 
+
+Por ello, se seleccionará la variable de cada cluster que tenga mayor AUC en el modelo. Una vez seleccionada, se añadirá al modelo, y se probará dicha variable con las del siguiente cluster, quedándonos con la que mejor se adapte a este.
+
+Los pasos que realiza el código son los siguientes
+   1. Se realiza una comprobación del número de variables de cada cluster. Se iterará, como máximo, el número de veces que coincida con el total de 
+      variables del cluster más reducido. Por ejemplo, si tenemos 4 clusters, de 4,6,3 y 6 variables, se iterará un máximo de 3 veces, dado que será el 
+      máximo de veces que podremos pasar por cada uno de los clusters.
+   2. Para el primer cluster, el código prueba, mediante random forest, cual es la variable que tiene un mayor AUC. Esta variable, será por tanto, 
+      la que mejor prediga del cluster. Se almacena en la variable "variables_escogidas".
+   3. Para el segundo cluster, el código añade, a parte de la variable del segundo cluster, aquellas que estén incluidas en la lista de  
+      "variables_escogidas". Nos quedaremos por tanto, con aquella variable, que combinada con las que ya han sido seleccionadas, de un mejor AUC.
+   4. Para los siguientes clusters el comportamiento es el mismo que en el segundo cluster.
+   5. Una vez finalizada la ronda, y habernos quedado con la mejor variable de cada cluster, se repite el ciclo.
+  
+El ciclo parará cuando: 
+- El AUC del modelo no mejore al añadir la mejor variable disponible del cluster. Teniendo en cuenta que es posible que uno de los clusters no 
+  mejore el modelo, pero los que vengan detrás si, se han permitido un total de 2 strikes, parándose el código tras el tercero. Además, este stopper solo 
+  actuará a partir de la segunda vuelta de asignación de variables. Por ello, a partir de la segunda vuelta, la tercera vez que el AUC del modelo 
+  con la nueva variable introducida sea inferior al que teníamos, se parará la ejecución.
+- Lleguemos a la cantidad tope de variables (hemos seleccionado un límite de 20 variables predictoras)
+- Se agoten las variables a seleccionar (en este caso, teniendo en cuenta que tenemos 8 clusters, y que el mínimo de variables por cluster son 3, 
+  tendríamos 24 como máximo. Dado que el stopper de variables lo tenemos en 20, este límite no nos afectaría en el caso analizado)
+
+#### 4.2 Algoritmo basado en Información Mutua
 Existen múltiples técnicas para reducir el espacio dimensional de características. Una vez agrupadas nuestras casi 80 características en clústeres, necesitábamos un método de selección de aquellas más relevantes para el predictor de interés. Buscábamos un método sencillo, eficiente computacionalmente y que fuese independiente de la selección del modelo a entrenar posteriomente.
 
 Dadas estas premisas, probamos a elaborar un bucle que hiciese extracción de las variables de cada clúster más relacionadas con el predictor en base a la Información Mutua (MI). La MI es un método univariado de medición de relaciones entre variables, similar a la correlación, pero con la ventaja frente a esta de que capta tanto relaciones lineales como no lineales.
@@ -207,31 +238,7 @@ La dificultad de esta función es que puede llegar a crear millones de combinaci
 
 Una solución que probamos aquí fue optimizarla incluyéndole un generador. Los generadores son útiles cuando trabajamos con grandes cantidades de datos que no queremos cargar todos a la vez en la memoria. En lugar de devolver todos los resultados a la vez (como haría una función normal), un generador 'produce' los resultados uno por uno, y solo calcula el próximo resultado cuando se le solicita.
 
-### 6. Selección de la mejor combinación de características mediante Random Forest
 
-Para realizar la mejor combinación de características, se ha trabajado en combinar Random Forest, con la metodología FeatureForwardSelection a través de clusters. El objetivo de ello, es realizar un enfoque híbrido, que pueda por ello adaptarse a diversos conjuntos de datos. 
-
-Por ello, se seleccionará la variable de cada cluster que tenga mayor AUC en el modelo. Una vez seleccionada, se añadirá al modelo, y se probará dicha variable con las del siguiente cluster, quedándonos con la que mejor se adapte a este.
-
-Los pasos que realiza el código son los siguientes
-   1. Se realiza una comprobación del número de variables de cada cluster. Se iterará, como máximo, el número de veces que coincida con el total de 
-      variables del cluster más reducido. Por ejemplo, si tenemos 4 clusters, de 4,6,3 y 6 variables, se iterará un máximo de 3 veces, dado que será el 
-      máximo de veces que podremos pasar por cada uno de los clusters.
-   2. Para el primer cluster, el código prueba, mediante random forest, cual es la variable que tiene un mayor AUC. Esta variable, será por tanto, 
-      la que mejor prediga del cluster. Se almacena en la variable "variables_escogidas".
-   3. Para el segundo cluster, el código añade, a parte de la variable del segundo cluster, aquellas que estén incluidas en la lista de  
-      "variables_escogidas". Nos quedaremos por tanto, con aquella variable, que combinada con las que ya han sido seleccionadas, de un mejor AUC.
-   4. Para los siguientes clusters el comportamiento es el mismo que en el segundo cluster.
-   5. Una vez finalizada la ronda, y habernos quedado con la mejor variable de cada cluster, se repite el ciclo.
-  
-El ciclo parará cuando: 
-- El AUC del modelo no mejore al añadir la mejor variable disponible del cluster. Teniendo en cuenta que es posible que uno de los clusters no 
-  mejore el modelo, pero los que vengan detrás si, se han permitido un total de 2 strikes, parándose el código tras el tercero. Además, este stopper solo 
-  actuará a partir de la segunda vuelta de asignación de variables. Por ello, a partir de la segunda vuelta, la tercera vez que el AUC del modelo 
-  con la nueva variable introducida sea inferior al que teníamos, se parará la ejecución.
-- Lleguemos a la cantidad tope de variables (hemos seleccionado un límite de 20 variables predictoras)
-- Se agoten las variables a seleccionar (en este caso, teniendo en cuenta que tenemos 8 clusters, y que el mínimo de variables por cluster son 3, 
-  tendríamos 24 como máximo. Dado que el stopper de variables lo tenemos en 20, este límite no nos afectaría en el caso analizado)
 
 ### 7. Obtener la combinación con el mejor valor en la métrica que nos interese
 
