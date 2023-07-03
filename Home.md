@@ -134,17 +134,6 @@ A modo de ejemplos:
 * El cluster 3 agrupa variables que parecen representar a personas con problemas de salud y pobre funcionalidad, pues son todas variables que tienden a puntuar positivo en este perfil de paciente: pobres percepciones subjetivas de salud física, mental y general (PHYSHLTH, MENTHLTH, POORHLTH), asma ('ASTHMA3', 'ASTHNOW'), ceguera (BLIND), presencia de dificultades funcionales para actividades cotidianas (DIFFALON), vestirse (DIFFDRES), o en lo cognitivo (DECIDE) o haber tenido caídas (FALL12MN).
 * El cluster 3 agrupa 4 variables sobre el consumo de tabaco, como que este sea elevado (SMOKE100), edades a las que empezó y dejó de fumar ('LCSFIRST', 'LCSLAST'), o número de cigarrillos que fuma actualmente (LCSNUMCG)
 
-Adicionalmente, se ha realizado la clasificación por clusters mediante el enfoque alternativo del K-means Espectral, el cual tiene en cuenta la correlación entre variables. Viendo los resultados de estas agrupaciones, en todas las agrupaciones, hay un cluster que absorbe la gran mayoría de variables, perdiendo diferenciación y clasificando únicamente aquellas variables que son muy características. Analizando los índices de la agrupación mediante K-Means espectral, vemos que todos los índices presentan un peor comportamiento que si realizamos el proceso de clusterización por K-Means.
-
-A continuación añadimos la visualización de los clusters de características utilizando técnicas de reducción de dimensionalidad:
-
-- TSNE
-
-![TSNE visualization](https://github.com/gmolinga/ML-MSc-capstone-project/blob/main/documentation/assets/tsne-visualization.png)
-
-- UMAP
-
-![UMAP visualization](https://github.com/gmolinga/ML-MSc-capstone-project/blob/main/documentation/assets/umap-visualization.png)
 
 ### 3. Selección del número óptimo de clusters
 
@@ -227,13 +216,9 @@ El ciclo parará cuando:
   tendríamos 24 como máximo. Dado que el stopper de variables lo tenemos en 20, este límite no nos afectaría en el caso analizado)
 
 
-# 7) Prueba del procedimiento en otros datasets
+# 7) Otras soluciones intentadas
 
-**Guillem y Adrián**
-
-# 8) Soluciones intentadas sin éxito
-
-**Para la fase 2, creación de clúster de variables. Realizamos dos primeros análisis que no condujeron a soluciones adecuadas.**
+**Para la fase 2, creación de clúster de variables. Realizamos tres primeros análisis que no condujeron a soluciones óptimas.**
 
 En una primera instancia, aplicamos GridSearch() para buscar los mejores hiperparámetros para el Kmeans(). Aunque esto en sí es adecuado, implicaba un coste computacional elevado, haciendo que el cálculo de los clústeres fuese durante un promedio de 1h por cada solución de clústeres (2,3,4,5... clústeres). Tras correr el cálculo en varias ocasiones, observamos que los mejores hiperparámetros eran constantemente k-means++ y 100 iteraciones, por lo que para reducir el tiempo de cómputo en el bucle para calcular 2 a 9 clústeres, fijamos los hiperparámetros en esos valores.
 
@@ -242,10 +227,22 @@ Sin embargo, esta solución condujo a un probable problema de sobreajuste. El c�
 
 ![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/890ee73c-a803-4273-89fa-f5b06979f6a1)
 
+Finalmente, un tercer análisis fue realizar la creación de clústeres mediante el enfoque alternativo del K-means Espectral, el cual tiene en cuenta la correlación entre variables. Viendo los resultados de estas agrupaciones, en todas  hay un clúster que absorbe la gran mayoría de variables, perdiendo diferenciación y clasificando únicamente aquellas variables que son muy características. Analizando los índices de la agrupación mediante K-Means espectral, vemos que todos los índices presentan un peor comportamiento que si realizamos el proceso de clusterización por K-Means.
+
+A continuación añadimos la visualización de los clústeres de características utilizando técnicas de reducción de dimensionalidad:
+
+- TSNE
+
+![TSNE visualization](https://github.com/gmolinga/ML-MSc-capstone-project/blob/main/documentation/assets/tsne-visualization.png)
+
+- UMAP
+
+![UMAP visualization](https://github.com/gmolinga/ML-MSc-capstone-project/blob/main/documentation/assets/umap-visualization.png)
 
 
 
-# 9) Próximos pasos tras la entrega del Capstone Project
+
+# 8) Próximos pasos tras la entrega del Capstone Project
 
 ### Validar el procedimiento en 3-4 datasets de diferente naturaleza de datos
 
@@ -263,7 +260,7 @@ Para ello, tendríamos que seguir pasos como los siguientes:
     `my_functions.py`
 3. Crear la librería: para que otros puedan distribuir e instalar nuestro paquete, faltaría añadirle un archivo `setup.py`  en el directorio raíz de nuestro proyecto, y en este describir en qué consiste el mismo (nombre, la versión, la descripción, las dependencias, etc.)
 
-# 10) Conclusiones
+# 9) Conclusiones
 
 Durante la realización de este trabajo final de postgrado, hemos diseñado y desarrollado un los primeros pasos hacia un algoritmo eficaz para la selección automática de características, que facilitaría la construcción de clasificadores más precisos y eficientes. 
 
