@@ -104,7 +104,7 @@ Pasos para seleccionar características:
 
 
 
-### 1. Preprocesado: feature engineering y estandarización del dataset
+### 6.1. Preprocesado: feature engineering y estandarización del dataset
 
 Dado que contábamos con un dataset ya limpio y preprocesado, los cambios a implementar en esta fase fueron mínimos:
 
@@ -113,7 +113,7 @@ Dado que contábamos con un dataset ya limpio y preprocesado, los cambios a impl
 * Estandarización del dataset: como paso previo e imprescindible a crear clústeres o incluso para calcular la Información Mutua (paso 4), es necesario estandarizar el dataset en cada una de las particiones. Para lo cual utilizamos el método StandardScaler().
 * Transponer filas y columnas: Para hacer clustering de variables en vez de personas/casos/observaciones, hay que transponer filas y columnas, de este modo, las variables pasan a ser las "observaciones" y las personas, características similares en función de los que luego crear los clústeres.
 
-### 2. Agrupación de variables: clustering
+### 6.2. Agrupación de variables: clustering
 
 Utilizamos el algoritmo KMeans para elaborar clústeres una vez hecha la estandarización y transposición del dataset. 
 1. Definición de índices de calidad de los clusters: Silhouette Coefficient, Calinski-Harabasz Index, Davies-Bouldin Index y Dunn Index.
@@ -150,7 +150,7 @@ A continuación añadimos la visualización de los clústeres de característica
 
 ![UMAP visualization](https://github.com/gmolinga/ML-MSc-capstone-project/blob/main/documentation/assets/umap-visualization.png)
 
-### 3. Selección del número óptimo de clusters
+### 6.3. Selección del número óptimo de clusters
 
 En el análisis anterior, obtenemos los siguientes índices:
 - Silhouette Coefficient
@@ -170,11 +170,11 @@ En nuestro caso, dicho código encuentra que la mejor solución es aquella que a
 ![image](https://github.com/gmolinga/ML-MSc-capstone-project/assets/137278754/5427aeec-4427-42f0-9789-6b517dfe7d91)
 
 
-### 4. Selección de los "mejores representantes" de cada clúster: 
+### 6.4. Selección de los "mejores representantes" de cada clúster: 
 
 El último paso, quizá el más sencillo a nivel de cómputo de todos, es automatizar la selección de la combinación de características que haga mejor predicción de nuestra variable objetivo, en la métrica que sea de interés.
 
-#### 4.1. Algoritmo basado en Feature Forward Selection mediante Random Forest
+#### 6.4.1. Algoritmo basado en Feature Forward Selection mediante Random Forest
 
 Para realizar la mejor combinación de características, se ha trabajado en combinar Random Forest, con la metodología FeatureForwardSelection a través de clusters. El objetivo de ello, es realizar un enfoque híbrido, que pueda por ello adaptarse a diversos conjuntos de datos. 
 
@@ -206,7 +206,7 @@ El ciclo parará cuando:
 - Se agoten las variables a seleccionar (en este caso, teniendo en cuenta que tenemos 8 clusters, y que el mínimo de variables por cluster son 3, 
   tendríamos 24 como máximo. Dado que el stopper de variables lo tenemos en 20, este límite no nos afectaría en el caso analizado)
 
-#### 4.2 Algoritmo basado en Información Mutua
+#### 6.4.2 Algoritmo basado en Información Mutua
 
 Existen múltiples técnicas para reducir el espacio dimensional de características. Una vez agrupadas nuestras casi 80 características en clústeres, necesitábamos un método de selección de aquellas más relevantes para el predictor de interés. Buscábamos un método sencillo, eficiente computacionalmente y que fuese independiente de la selección del modelo a entrenar posteriomente.
 
