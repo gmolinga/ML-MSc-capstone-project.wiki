@@ -238,12 +238,15 @@ A modo de ejemplo, el clúster 0 contenía anteriormente otras variables como el
 Una vez definido el procedimiento final al completo y validado en varios datasets, se ha realizado la conversión a una librería para python.
 
 Para ello, hemos seguido los siguientes pasos:
-1. Convertir los bucles pendientes en funciones
+1. Convertir los bucles pendientes en clases y funciones que se puedan usar facilmente.
 2. Crear paquetes: para esto, debemos organizar las funciones en uno o más archivos `.py`, conocidos como módulos, y almacenarlos en una carpeta con un archivo `__init__.py` para que python reconozca la carpeta como un paquete. 
-`nombre_de_carpeta/`
+`src/feature_clustering/`
     `__init__.py`
-    `my_functions.py`
-3. Crear la librería: para que otros puedan distribuir e instalar nuestro paquete, faltaría añadirle un archivo `setup.py`  en el directorio raíz de nuestro proyecto, y en este describir en qué consiste el mismo (nombre, la versión, la descripción, las dependencias, etc.)
+    `feature_clustering.py`
+    `dunn_index.py`
+3. Crear la librería: para que otros puedan distribuir e instalar nuestro paquete, faltaría añadirle un archivo `pyproject.toml`  en el directorio raíz de nuestro proyecto, y en este describir en qué consiste el mismo (nombre, la versión, la descripción, las dependencias, etc.).
+
+Además hemos añadido un changelog.md para poder trazar los cambios que se realizen en el paquete y hemos añadido un tage en los commits donde se ha realizado un cambio de versión. Tambien hemos añadido un README.md donde describimos como hacer build del paquete y un ejemplo básico de uso. Para que los nuevos usuarios puedan utilizar la libreria con agilidad hemos añadido una carptea `demos` donde hemos generado dos notebooks que aplican las distintas funcionalidades del paquete en dos datasets.
 
 # 8) Otras soluciones intentadas
 
