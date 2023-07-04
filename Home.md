@@ -95,7 +95,7 @@ Queríamos técnicas computacionalmente eficientes y previas a entrenar un model
 
 Pasos para seleccionar características:
 
-1. Preprocessado: feature engineering y estandarización del dataset
+1. Preprocesado: feature engineering y estandarización del dataset
 2. Agrupación de características: cluster de variables
 3. Selección del número óptimo de clusters
 4. Selección de los "mejores representantes" de cada clúster
