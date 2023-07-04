@@ -246,7 +246,9 @@ Para ello, hemos seguido los siguientes pasos:
     `dunn_index.py`
 3. Crear la librería: para que otros puedan distribuir e instalar nuestro paquete, faltaría añadirle un archivo `pyproject.toml`  en el directorio raíz de nuestro proyecto, y en este describir en qué consiste el mismo (nombre, la versión, la descripción, las dependencias, etc.).
 
-Además hemos añadido un changelog.md para poder trazar los cambios que se realizen en el paquete y hemos añadido un tage en los commits donde se ha realizado un cambio de versión. Tambien hemos añadido un README.md donde describimos como hacer build del paquete y un ejemplo básico de uso. Para que los nuevos usuarios puedan utilizar la libreria con agilidad hemos añadido una carptea `demos` donde hemos generado dos notebooks que aplican las distintas funcionalidades del paquete en dos datasets.
+Además, hemos añadido un changelog.md para poder trazar los cambios que se realizen en el paquete y hemos añadido un tage en los commits donde se ha realizado un cambio de versión.
+
+Tambien hemos añadido un README.md donde describimos como hacer build del paquete y un ejemplo básico de uso y para que los nuevos usuarios puedan utilizar la libreria con agilidad hemos añadido una carptea `demos` donde hemos generado dos notebooks que aplican las distintas funcionalidades del paquete en dos datasets.
 
 # 8) Otras soluciones intentadas
 
